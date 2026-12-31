@@ -1,4 +1,5 @@
 #! /bin/ksh -p
+# SPDX-License-Identifier: CDDL-1.0
 #
 # CDDL HEADER START
 #
@@ -29,8 +30,6 @@
 
 verify_runnable "both"
 
-verify_block_cloning
-
 log_assert "Verify block cloning properly clones regular files within the same dataset"
 
 # Disable compression to make sure we won't use embedded blocks.
@@ -40,5 +39,8 @@ for filesize in 1 107 113 511 512 513 4095 4096 4097 131071 131072 131073 \
   1048575 1048576 1048577 4194303 4194304 4194305; do
     bclone_test random $filesize false $TESTSRCDIR $TESTSRCDIR
 done
+
+sync_pool $TESTPOOL
+log_must zdb -b $TESTPOOL
 
 log_pass

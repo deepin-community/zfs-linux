@@ -1,6 +1,8 @@
+dnl # SPDX-License-Identifier: CDDL-1.0
 dnl #
-dnl # 3.18 API change
-dnl # Dentry aliases are in d_u struct dentry member
+dnl # 7.1 API change
+dnl # d_u union in struct dentry is now anonmymous, so d_alias must be
+dnl # named directly
 dnl #
 AC_DEFUN([ZFS_AC_KERNEL_SRC_DENTRY_ALIAS_D_U], [
 	ZFS_LINUX_TEST_SRC([dentry_alias_d_u], [

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: CDDL-1.0
 #
 # CDDL HEADER START
 #
@@ -164,6 +165,7 @@ function cleanup
 	if [[ -d $TESTDIR ]]; then
 		cd $TESTDIR
 		rm -rf $TESTDIR/*
+		log_must setfacl -b $TESTDIR
 	fi
 }
 
